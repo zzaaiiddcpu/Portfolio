@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaid Web Studio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d19;
+color:#fff;
+line-height:1.8;
+}
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 7%;
+background:#0e1627;
+flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:bold;color:#38bdf8}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{
+padding:100px 20px;
+text-align:center;
+background:radial-gradient(ellipse at top,#193966,#080d19 70%);
+}
+h1{font-size:clamp(32px,6vw,58px);margin:15px}
+h2{font-size:30px}
+.hero p{color:#aebdd1;font-size:19px}
+.btn{
+display:inline-block;
+background:#38bdf8;
+color:#08111f;
+padding:12px 26px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+border:0;
+cursor:pointer;
+font-size:16px;
+}
+section{padding:50px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+}
+.card{
+background:#111c30;
+border:1px solid #24344d;
+border-radius:18px;
+overflow:hidden;
+transition:.25s;
+}
+.card:hover{
+transform:translateY(-6px);
+border-color:#38bdf8;
+}
+.preview{
+height:180px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:70px;
+}
+.food{background:linear-gradient(135deg,#451a03,#b45309)}
+.cars{background:linear-gradient(135deg,#111827,#475569)}
+.barber{background:linear-gradient(135deg,#292524,#854d0e)}
+.company{background:linear-gradient(135deg,#172554,#0369a1)}
+.content{padding:24px}
+.content p{color:#aebdd1}
+.price{font-size:28px;color:#38bdf8;font-weight:bold}
+.center{text-align:center}
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid #24344d;
+color:#94a3b8;
+}
+dialog{
+width:95%;
+max-width:850px;
+max-height:90vh;
+padding:0;
+border:0;
+border-radius:18px;
+background:white;
+color:#111827;
+}
+dialog::backdrop{background:#000b}
+.demo-header{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#111827;
+color:white;
+}
+.demo-hero{padding:60px 20px;text-align:center;color:white}
+.demo-body{padding:25px}
+.demo-item{
+background:#f1f5f9;
+padding:20px;
+border-radius:12px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Zaid Web Studio</div>
+<div>
+<a href="#works">أعمالي</a>
+<a href="#prices">الأسعار</a>
+<a href="#contact">تواصل</a>
+</div>
+</nav>
+
+<header class="hero">
+<p>WEB DESIGN & DEVELOPMENT</p>
+<h1>موقعك الإلكتروني يبدأ من هنا</h1>
+<p>تصميم مواقع عصرية وسريعة تناسب مشروعك وميزانيتك.</p>
+<a class="btn" href="#works">شاهد نماذج أعمالي</a>
+</header>
+
+<section id="works">
+<h2 class="heading">نماذج أعمالي</h2>
+<div class="grid">
+
+<div class="card">
+<div class="preview food">🍔</div>
+<div class="content">
+<h3>موقع مطعم</h3>
+<p>عرض قائمة الطعام والأسعار والخدمات.</p>
+<button class="btn" onclick="showDemo(0)">معاينة الموقع</button>
+</div>
+</div>
+
+<div class="card">
+<div class="preview cars">🚘</div>
+<div class="content">
+<h3>معرض سيارات</h3>
+<p>عرض السيارات والمواصفات والأسعار.</p>
+<button class="btn" onclick="showDemo(1)">معاينة الموقع</button>
+</div>
+</div>
+
+<div class="card">
+<div class="preview barber">💈</div>
+<div class="content">
+<h3>صالون حلاقة</h3>
+<p>عرض الخدمات والأسعار ومعلومات الحجز.</p>
+<button class="btn" onclick="showDemo(2)">معاينة الموقع</button>
+</div>
+</div>
+
+<div class="card">
+<div class="preview company">🏢</div>
+<div class="content">
+<h3>موقع شركة</h3>
+<p>واجهة احترافية للتعريف بالشركة وخدماتها.</p>
+<button class="btn" onclick="showDemo(3)">معاينة الموقع</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="prices">
+<h2 class="heading">أسعار التصميم</h2>
+<div class="grid">
+
+<div class="card content center">
+<h3>الباقة الأساسية</h3>
+<div class="price">15 JOD</div>
+<p>صفحة واحدة</p>
+<p>تصميم متجاوب</p>
+<p>تعديل واحد</p>
+<a class="btn" href="#contact">اطلب الآن</a>
+</div>
+
+<div class="card content center">
+<h3>الباقة المتقدمة</h3>
+<div class="price">30 JOD</div>
+<p>حتى 3 صفحات</p>
+<p>تصميم مخصص</p>
+<p>تعديلان</p>
+<a class="btn" href="#contact">اطلب الآن</a>
+</div>
+
+<div class="card content center">
+<h3>الباقة الاحترافية</h3>
+<div class="price">50 JOD</div>
+<p>حتى 5 صفحات</p>
+<p>تصميم احترافي</p>
+<p>3 تعديلات</p>
+<a class="btn" href="#contact">اطلب الآن</a>
+</div>
+
+</div>
+<p class="center">الأسعار تبدأ من المبالغ المذكورة ولا تشمل الاستضافة والدومين.</p>
+</section>
+
+<section id="contact" class="center">
+<h2>خلينا نبدأ مشروعك</h2>
+<p>تواصل معي لمناقشة تفاصيل موقعك الإلكتروني.</p>
+<a class="btn" href="https://github.com/zzaaiiddcpu">تواصل عبر GitHub</a>
+</section>
+
+<footer>
+© 2026 Zaid Ma’aitah — Zaid Web Studio
+<br>
+All Rights Reserved.
+</footer>
+
+<dialog id="demo">
+<div class="demo-header">
+<span>نموذج تجريبي</span>
+<button onclick="document.getElementById('demo').close()">إغلاق ✕</button>
+</div>
+<div id="demoContent"></div>
+</dialog>
+
+<script>
+const demos=[
+{
+name:"Royal Burger",
+icon:"🍔",
+color:"#92400e",
+desc:"أشهى الوجبات بطعم لا يُنسى",
+items:["🍔 برجر كلاسيك — 3 JOD","🍗 وجبة دجاج — 4 JOD","🍟 بطاطا — 1 JOD"]
+},
+{
+name:"Elite Motors",
+icon:"🚘",
+color:"#334155",
+desc:"اكتشف سيارتك القادمة",
+items:["BMW — سيارات فاخرة","Mercedes — سيارات مميزة","Toyota — سيارات اقتصادية"]
+},
+{
+name:"Royal Barber",
+icon:"💈",
+color:"#78350f",
+desc:"أناقة تبدأ من التفاصيل",
+items:["قص الشعر — 5 JOD","تهذيب اللحية — 3 JOD","العناية الكاملة — 10 JOD"]
+},
+{
+name:"Future Solutions",
+icon:"🏢",
+color:"#1d4ed8",
+desc:"حلول احترافية لتطوير أعمالك",
+items:["الاستشارات الإدارية","الحلول الرقمية","تطوير الأعمال"]
+}
+];
+
+function showDemo(i){
+const d=demos[i];
+document.getElementById("demoContent").innerHTML=`
+<div class="demo-hero" style="background:${d.color}">
+<div style="font-size:65px">${d.icon}</div>
+<h1>${d.name}</h1>
+<p>${d.desc}</p>
+</div>
+<div class="demo-body">
+<h2>خدماتنا</h2>
+<div class="grid">
+${d.items.map(x=>`<div class="demo-item">${x}</div>`).join("")}
+</div>
+<p>هذا الموقع نموذج توضيحي لأغراض عرض التصميم.</p>
+</div>`;
+document.getElementById("demo").showModal();
+}
+</script>
+
+</body>
+</html>
