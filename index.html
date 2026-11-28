@@ -1,280 +1,529 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zaid Web Studio</title>
+<meta name="description" content="Zaid Web Studio — Modern, responsive and affordable website design for businesses worldwide.">
+<meta name="theme-color" content="#09090f">
+<title>Zaid Studio — Digital Experiences</title>
 <style>
+:root{
+--bg:#09090f;
+--card:#12121d;
+--text:#f5f5fa;
+--muted:#a3a3b7;
+--accent:#a78bfa;
+--border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
 margin:0;
-font-family:Arial,sans-serif;
-background:#080d19;
-color:#fff;
-line-height:1.8;
+background:var(--bg);
+color:var(--text);
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+line-height:1.65;
 }
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,a,input,textarea,select{
+-webkit-tap-highlight-color:transparent;
+}
+button{cursor:pointer}
 nav{
-display:flex;
+position:sticky;top:0;z-index:20;
+display:flex;align-items:center;
 justify-content:space-between;
-align-items:center;
-padding:20px 7%;
-background:#0e1627;
-flex-wrap:wrap;
+gap:20px;padding:18px 6%;
+background:#09090fdd;
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);
 }
-.logo{font-size:24px;font-weight:bold;color:#38bdf8}
-nav a{color:white;text-decoration:none;margin:10px}
-.hero{
-padding:100px 20px;
-text-align:center;
-background:radial-gradient(ellipse at top,#193966,#080d19 70%);
-}
-h1{font-size:clamp(32px,6vw,58px);margin:15px}
-h2{font-size:30px}
-.hero p{color:#aebdd1;font-size:19px}
+.logo{font-weight:900;font-size:23px;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:24px;color:var(--muted)}
+.links a:hover{color:white}
 .btn{
-display:inline-block;
-background:#38bdf8;
-color:#08111f;
-padding:12px 26px;
-border-radius:10px;
-text-decoration:none;
-font-weight:bold;
-border:0;
-cursor:pointer;
-font-size:16px;
+display:inline-flex;align-items:center;
+justify-content:center;gap:8px;
+padding:13px 23px;border-radius:12px;
+background:linear-gradient(120deg,#7c3aed,#4f46e5);
+color:white;border:1px solid #ffffff22;
+font-weight:600;transition:.25s;
 }
-section{padding:50px 7%}
-.heading{text-align:center;margin-bottom:35px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #7c3aed55}
+.outline{background:#ffffff08;border:1px solid var(--border)}
+.hero{
+position:relative;text-align:center;
+padding:115px 20px 100px;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 25% 0%,#6d28d935,transparent 50%),
+radial-gradient(ellipse at 80% 60%,#2563eb25,transparent 45%);
+}
+.eyebrow{
+display:inline-block;border:1px solid #a78bfa44;
+background:#a78bfa0d;color:#c4b5fd;
+padding:6px 16px;border-radius:50px;
+font-size:12px;letter-spacing:1.5px;
+}
+h1{
+font-size:clamp(44px,7vw,90px);
+line-height:1.08;letter-spacing:-3px;
+margin:30px auto;max-width:1000px;
+}
+.gradient{
+background:linear-gradient(100deg,#c4b5fd,#818cf8,#67e8f9);
+-webkit-background-clip:text;
+background-clip:text;color:transparent;
+}
+.hero p{
+max-width:650px;margin:20px auto 35px;
+font-size:19px;color:var(--muted);
+}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.strip{
+display:flex;justify-content:center;
+gap:40px;flex-wrap:wrap;padding:25px;
+border-block:1px solid var(--border);
+color:var(--muted);font-size:13px;
+}
+section{max-width:1350px;margin:auto;padding:85px 6%}
+.section-title{font-size:clamp(30px,4vw,48px);letter-spacing:-1px;margin:10px 0}
+.subtitle{color:var(--muted);margin-bottom:35px}
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+grid-template-columns:repeat(3,minmax(0,1fr));
 gap:22px;
 }
 .card{
-background:#111c30;
-border:1px solid #24344d;
-border-radius:18px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;overflow:hidden;
+transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:#a78bfa88}
+.cover{
+height:240px;display:flex;align-items:center;
+justify-content:center;padding:24px;
 overflow:hidden;
-transition:.25s;
 }
-.card:hover{
-transform:translateY(-6px);
-border-color:#38bdf8;
+.browser{
+width:100%;border-radius:9px;
+background:#fff;overflow:hidden;
+box-shadow:0 20px 45px #0005;
+transform:rotate(-3deg);transition:.4s;
 }
-.preview{
-height:180px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:70px;
+.card:hover .browser{transform:rotate(0) scale(1.04)}
+.browser-top{
+height:22px;background:#e5e7eb;
+display:flex;align-items:center;gap:4px;padding:7px;
 }
-.food{background:linear-gradient(135deg,#451a03,#b45309)}
-.cars{background:linear-gradient(135deg,#111827,#475569)}
-.barber{background:linear-gradient(135deg,#292524,#854d0e)}
-.company{background:linear-gradient(135deg,#172554,#0369a1)}
+.browser-top i{
+width:6px;height:6px;background:#9ca3af;border-radius:50%;
+}
+.mini-site{padding:20px 12px;text-align:center;color:white}
+.mini-site strong{display:block;font-size:20px}
+.mini-site small{font-size:10px;opacity:.85}
+.mini-btn{
+display:inline-block;background:#ffffff22;
+padding:4px 14px;margin-top:12px;border-radius:4px;font-size:9px;
+}
+.mini-grid{display:flex;gap:6px;padding:10px;background:#f8fafc}
+.mini-grid span{height:30px;flex:1;background:#e2e8f0;border-radius:4px}
 .content{padding:24px}
-.content p{color:#aebdd1}
-.price{font-size:28px;color:#38bdf8;font-weight:bold}
+.content h3{margin:5px 0;font-size:21px}
+.content p{color:var(--muted);font-size:14px}
+.tag{font-size:11px;color:var(--accent);letter-spacing:1px}
+.price-card{padding:30px}
+.price-card h3{margin:0}
+.price{font-size:48px;font-weight:800;letter-spacing:-2px}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.price-card ul{list-style:none;padding:0;margin:25px 0}
+.price-card li{padding:9px 0;color:#c4c4d5;font-size:14px}
+.price-card li::before{content:"✓ ";color:#a78bfa}
+.featured{
+border-color:#8b5cf6;
+background:linear-gradient(160deg,#251a40,#12121d 65%);
+}
+.price-card .btn{width:100%}
+.contact{
+border:1px solid var(--border);
+border-radius:24px;padding:40px;
+background:linear-gradient(140deg,#1b1530,#11111c);
+}
+form{display:grid;gap:15px;max-width:700px;margin:auto}
+input,select,textarea{
+width:100%;padding:14px;
+background:#090910;color:white;
+border:1px solid #ffffff22;
+border-radius:10px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:#a78bfa}
+textarea{min-height:120px;resize:vertical}
 .center{text-align:center}
 footer{
-text-align:center;
-padding:30px;
-border-top:1px solid #24344d;
-color:#94a3b8;
+border-top:1px solid var(--border);
+text-align:center;color:var(--muted);
+padding:30px;font-size:13px;
 }
 dialog{
-width:95%;
-max-width:850px;
-max-height:90vh;
-padding:0;
-border:0;
-border-radius:18px;
-background:white;
-color:#111827;
+padding:0;border:0;border-radius:20px;
+width:94%;max-width:1050px;
+max-height:90vh;background:white;color:#111827;
 }
-dialog::backdrop{background:#000b}
-.demo-header{
-display:flex;
-justify-content:space-between;
-padding:15px;
-background:#111827;
-color:white;
+dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}
+.demo-top{
+display:flex;align-items:center;
+justify-content:space-between;padding:14px;
+background:#171721;color:white;
 }
-.demo-hero{padding:60px 20px;text-align:center;color:white}
-.demo-body{padding:25px}
-.demo-item{
-background:#f1f5f9;
-padding:20px;
-border-radius:12px;
+.close{border:0;background:#ffffff18;color:white;border-radius:8px;padding:8px 14px}
+.demo-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5%;gap:15px}
+.demo-hero{
+min-height:320px;padding:65px 7%;
+display:flex;flex-direction:column;
+justify-content:center;align-items:flex-start;color:white;
+}
+.demo-hero h2{font-size:clamp(32px,6vw,60px);line-height:1.1;max-width:650px;margin:12px 0}
+.demo-body{padding:35px 5%}
+.demo-items{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.demo-item{background:#f1f5f9;border-radius:12px;padding:20px}
+.demo-item h3{margin:0}
+.demo-item p{font-size:14px;color:#64748b}
+.notice{font-size:12px;color:var(--muted)}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{
+from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.links{display:none}
+}
+@media(max-width:550px){
+.grid,.demo-items{grid-template-columns:1fr}
+.hero{padding:80px 18px}
+h1{letter-spacing:-1px}
+section{padding:55px 5%}
+.contact{padding:22px}
+.strip{gap:18px}
+nav{padding:14px 5%}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
 
 <nav>
-<div class="logo">Zaid Web Studio</div>
-<div>
-<a href="#works">أعمالي</a>
-<a href="#prices">الأسعار</a>
-<a href="#contact">تواصل</a>
+<a class="logo" href="#">ZAID<span>.</span>STUDIO</a>
+<div class="links">
+<a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+<a href="#pricing" data-en="Pricing" data-ar="الأسعار">Pricing</a>
+<a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
 </div>
+<button class="btn outline" id="langBtn" onclick="toggleLanguage()">العربية</button>
 </nav>
 
-<header class="hero">
-<p>WEB DESIGN & DEVELOPMENT</p>
-<h1>موقعك الإلكتروني يبدأ من هنا</h1>
-<p>تصميم مواقع عصرية وسريعة تناسب مشروعك وميزانيتك.</p>
-<a class="btn" href="#works">شاهد نماذج أعمالي</a>
+<header class="hero reveal">
+<span class="eyebrow" data-en="INDEPENDENT WEB DESIGN STUDIO" data-ar="استوديو مستقل لتصميم المواقع">INDEPENDENT WEB DESIGN STUDIO</span>
+<h1>
+<span data-en="Building websites." data-ar="نصمم المواقع.">Building websites.</span>
+<br>
+<span class="gradient" data-en="Creating impact." data-ar="ونصنع الفرق.">Creating impact.</span>
+</h1>
+<p data-en="Modern digital experiences for ambitious businesses. Beautiful design, responsive layouts and affordable pricing." data-ar="تجارب رقمية عصرية لأصحاب المشاريع الطموحة. تصميم جميل ومتجاوب بأسعار مناسبة.">
+Modern digital experiences for ambitious businesses. Beautiful design, responsive layouts and affordable pricing.
+</p>
+<div class="actions">
+<a class="btn" href="#contact" data-en="Start your project ↗" data-ar="ابدأ مشروعك">Start your project ↗</a>
+<a class="btn outline" href="#work" data-en="Explore our work" data-ar="استكشف أعمالنا">Explore our work</a>
+</div>
 </header>
 
-<section id="works">
-<h2 class="heading">نماذج أعمالي</h2>
-<div class="grid">
-
-<div class="card">
-<div class="preview food">🍔</div>
-<div class="content">
-<h3>موقع مطعم</h3>
-<p>عرض قائمة الطعام والأسعار والخدمات.</p>
-<button class="btn" onclick="showDemo(0)">معاينة الموقع</button>
-</div>
+<div class="strip">
+<span>✦ Responsive Design</span>
+<span>✦ Clean Code</span>
+<span>✦ SEO Basics</span>
+<span>✦ Worldwide Projects</span>
 </div>
 
-<div class="card">
-<div class="preview cars">🚘</div>
-<div class="content">
-<h3>معرض سيارات</h3>
-<p>عرض السيارات والمواصفات والأسعار.</p>
-<button class="btn" onclick="showDemo(1)">معاينة الموقع</button>
-</div>
-</div>
-
-<div class="card">
-<div class="preview barber">💈</div>
-<div class="content">
-<h3>صالون حلاقة</h3>
-<p>عرض الخدمات والأسعار ومعلومات الحجز.</p>
-<button class="btn" onclick="showDemo(2)">معاينة الموقع</button>
-</div>
-</div>
-
-<div class="card">
-<div class="preview company">🏢</div>
-<div class="content">
-<h3>موقع شركة</h3>
-<p>واجهة احترافية للتعريف بالشركة وخدماتها.</p>
-<button class="btn" onclick="showDemo(3)">معاينة الموقع</button>
-</div>
-</div>
-
-</div>
+<section id="work">
+<span class="tag">PORTFOLIO / 01</span>
+<h2 class="section-title" data-en="Selected concepts." data-ar="نماذج مختارة.">Selected concepts.</h2>
+<p class="subtitle" data-en="Explore six interactive demonstration projects." data-ar="استكشف ستة مشاريع تجريبية تفاعلية.">Explore six interactive demonstration projects.</p>
+<div class="grid" id="projects"></div>
 </section>
 
-<section id="prices">
-<h2 class="heading">أسعار التصميم</h2>
+<section id="pricing">
+<span class="tag">PRICING / 02</span>
+<h2 class="section-title" data-en="Simple, transparent pricing." data-ar="أسعار بسيطة وواضحة.">Simple, transparent pricing.</h2>
+<p class="subtitle" data-en="Choose the right starting point for your business." data-ar="اختر الباقة المناسبة لمشروعك.">Choose the right starting point for your business.</p>
 <div class="grid">
 
-<div class="card content center">
-<h3>الباقة الأساسية</h3>
-<div class="price">15 JOD</div>
-<p>صفحة واحدة</p>
-<p>تصميم متجاوب</p>
-<p>تعديل واحد</p>
-<a class="btn" href="#contact">اطلب الآن</a>
+<div class="card price-card">
+<h3>Starter</h3>
+<div class="price">$25 <small>USD</small></div>
+<ul>
+<li>One landing page</li>
+<li>Mobile responsive</li>
+<li>Custom colors</li>
+<li>One revision</li>
+</ul>
+<button class="btn outline" onclick="choosePlan('Starter - $25')">Get Started</button>
 </div>
 
-<div class="card content center">
-<h3>الباقة المتقدمة</h3>
-<div class="price">30 JOD</div>
-<p>حتى 3 صفحات</p>
-<p>تصميم مخصص</p>
-<p>تعديلان</p>
-<a class="btn" href="#contact">اطلب الآن</a>
+<div class="card price-card featured">
+<span class="tag">BUSINESS PACKAGE</span>
+<h3>Business</h3>
+<div class="price">$60 <small>USD</small></div>
+<ul>
+<li>Up to 3 pages</li>
+<li>Custom design</li>
+<li>SEO basics</li>
+<li>Two revisions</li>
+</ul>
+<button class="btn" onclick="choosePlan('Business - $60')">Get Started</button>
 </div>
 
-<div class="card content center">
-<h3>الباقة الاحترافية</h3>
-<div class="price">50 JOD</div>
-<p>حتى 5 صفحات</p>
-<p>تصميم احترافي</p>
-<p>3 تعديلات</p>
-<a class="btn" href="#contact">اطلب الآن</a>
+<div class="card price-card">
+<h3>Premium</h3>
+<div class="price">$120 <small>USD</small></div>
+<ul>
+<li>Up to 5 pages</li>
+<li>Advanced animations</li>
+<li>Custom components</li>
+<li>Three revisions</li>
+</ul>
+<button class="btn outline" onclick="choosePlan('Premium - $120')">Get Started</button>
 </div>
 
 </div>
-<p class="center">الأسعار تبدأ من المبالغ المذكورة ولا تشمل الاستضافة والدومين.</p>
+<p class="notice center">Starting prices in USD. Hosting, domains and advanced backend features are quoted separately.</p>
 </section>
 
-<section id="contact" class="center">
-<h2>خلينا نبدأ مشروعك</h2>
-<p>تواصل معي لمناقشة تفاصيل موقعك الإلكتروني.</p>
-<a class="btn" href="https://github.com/zzaaiiddcpu">تواصل عبر GitHub</a>
+<section id="contact">
+<div class="contact">
+<div class="center">
+<span class="tag">CONTACT / 03</span>
+<h2 class="section-title" data-en="Let's build something great." data-ar="خلينا نبني شيئاً مميزاً.">Let's build something great.</h2>
+<p class="subtitle" data-en="Tell me about your next project." data-ar="أخبرني عن مشروعك القادم.">Tell me about your next project.</p>
+</div>
+
+<form id="requestForm">
+<input id="customer" placeholder="Your name" required>
+<input id="email" type="email" placeholder="Email address" required>
+<select id="plan">
+<option value="Custom project">Select a package</option>
+<option>Starter - $25</option>
+<option>Business - $60</option>
+<option>Premium - $120</option>
+<option>Custom project</option>
+</select>
+<textarea id="details" placeholder="Tell me about your website..." required></textarea>
+<button class="btn" type="submit">Prepare Project Request ↗</button>
+<p class="notice" id="status">Prepare and copy your project request, then send it using an agreed contact method.</p>
+<textarea id="prepared" readonly hidden></textarea>
+<a class="btn outline" href="https://github.com/zzaaiiddcpu" target="_blank" rel="noopener">GitHub Profile</a>
+</form>
+</div>
 </section>
 
 <footer>
-© 2026 Zaid Ma’aitah — Zaid Web Studio
-<br>
-All Rights Reserved.
+<strong>ZAID.STUDIO</strong>
+<p>Designed by Zaid Ma’aitah © 2026</p>
+<p>All Rights Reserved.</p>
 </footer>
 
 <dialog id="demo">
-<div class="demo-header">
-<span>نموذج تجريبي</span>
-<button onclick="document.getElementById('demo').close()">إغلاق ✕</button>
+<div class="demo-top">
+<span>INTERACTIVE CONCEPT PREVIEW</span>
+<button class="close" onclick="document.getElementById('demo').close()">Close ✕</button>
 </div>
 <div id="demoContent"></div>
 </dialog>
 
 <script>
-const demos=[
+let lang="en";
+
+const projects=[
 {
-name:"Royal Burger",
-icon:"🍔",
+name:"Maison Royale",
+type:"Restaurant",
+ar:"مطعم فاخر",
 color:"#92400e",
-desc:"أشهى الوجبات بطعم لا يُنسى",
-items:["🍔 برجر كلاسيك — 3 JOD","🍗 وجبة دجاج — 4 JOD","🍟 بطاطا — 1 JOD"]
+cover:"linear-gradient(135deg,#fbbf24,#78350f)",
+headline:"Exceptional taste. Unforgettable moments.",
+desc:"A refined dining experience.",
+items:[
+["Signature Burger","Fresh ingredients and premium beef."],
+["Chef's Special","Discover our seasonal menu."],
+["Desserts","The perfect finish to your meal."]
+]
 },
 {
-name:"Elite Motors",
-icon:"🚘",
-color:"#334155",
-desc:"اكتشف سيارتك القادمة",
-items:["BMW — سيارات فاخرة","Mercedes — سيارات مميزة","Toyota — سيارات اقتصادية"]
+name:"Apex Motors",
+type:"Automotive",
+ar:"معرض سيارات",
+color:"#172554",
+cover:"linear-gradient(135deg,#64748b,#0f172a)",
+headline:"Drive beyond ordinary.",
+desc:"Discover your next premium vehicle.",
+items:[
+["Luxury Collection","Explore premium vehicles."],
+["Performance","Engineered for the road."],
+["Electric","The future of driving."]
+]
 },
 {
-name:"Royal Barber",
-icon:"💈",
-color:"#78350f",
-desc:"أناقة تبدأ من التفاصيل",
-items:["قص الشعر — 5 JOD","تهذيب اللحية — 3 JOD","العناية الكاملة — 10 JOD"]
+name:"Noir Barber",
+type:"Beauty & Grooming",
+ar:"صالون حلاقة",
+color:"#292524",
+cover:"linear-gradient(135deg,#d6a86c,#292524)",
+headline:"Style is a statement.",
+desc:"Precision grooming for modern gentlemen.",
+items:[
+["Classic Haircut","A timeless, tailored look."],
+["Beard Styling","Precision and attention to detail."],
+["Premium Grooming","The complete experience."]
+]
 },
 {
-name:"Future Solutions",
-icon:"🏢",
-color:"#1d4ed8",
-desc:"حلول احترافية لتطوير أعمالك",
-items:["الاستشارات الإدارية","الحلول الرقمية","تطوير الأعمال"]
+name:"Nova Solutions",
+type:"Corporate",
+ar:"موقع شركة",
+color:"#1e40af",
+cover:"linear-gradient(135deg,#60a5fa,#312e81)",
+headline:"Transform your business.",
+desc:"Innovative solutions for a changing world.",
+items:[
+["Consulting","Strategic business guidance."],
+["Digital Solutions","Technology that moves you forward."],
+["Business Growth","Build a stronger future."]
+]
+},
+{
+name:"Forma Fitness",
+type:"Fitness",
+ar:"نادي رياضي",
+color:"#166534",
+cover:"linear-gradient(135deg,#4ade80,#14532d)",
+headline:"Become your strongest self.",
+desc:"Build strength. Find your balance.",
+items:[
+["Strength Training","Structured training programs."],
+["Personal Coaching","Guidance for your fitness goals."],
+["Group Classes","Train together and stay motivated."]
+]
+},
+{
+name:"Luma Estates",
+type:"Real Estate",
+ar:"موقع عقارات",
+color:"#475569",
+cover:"linear-gradient(135deg,#cbd5e1,#475569)",
+headline:"Find a place to call home.",
+desc:"Discover exceptional living spaces.",
+items:[
+["Modern Apartments","Contemporary urban living."],
+["Luxury Villas","Space, privacy and elegance."],
+["Commercial Spaces","Find room for your business."]
+]
 }
 ];
 
-function showDemo(i){
-const d=demos[i];
+function renderProjects(){
+document.getElementById("projects").innerHTML=projects.map((p,i)=>`
+<article class="card">
+<div class="cover" style="background:${p.cover}">
+<div class="browser">
+<div class="browser-top"><i></i><i></i><i></i></div>
+<div class="mini-site" style="background:${p.color}">
+<strong>${p.name}</strong>
+<small>${p.headline}</small><br>
+<span class="mini-btn">Explore</span>
+</div>
+<div class="mini-grid"><span></span><span></span><span></span></div>
+</div>
+</div>
+<div class="content">
+<span class="tag">CONCEPT 0${i+1}</span>
+<h3>${p.name}</h3>
+<p>${lang==="en"?p.type:p.ar}</p>
+<button class="btn outline" onclick="openDemo(${i})">
+${lang==="en"?"Live Preview ↗":"معاينة الموقع"}
+</button>
+</div>
+</article>`).join("");
+}
+
+function openDemo(i){
+const p=projects[i];
 document.getElementById("demoContent").innerHTML=`
-<div class="demo-hero" style="background:${d.color}">
-<div style="font-size:65px">${d.icon}</div>
-<h1>${d.name}</h1>
-<p>${d.desc}</p>
+<div class="demo-nav">
+<strong>${p.name}</strong>
+<a href="#demoServices">Explore services ↓</a>
 </div>
-<div class="demo-body">
-<h2>خدماتنا</h2>
-<div class="grid">
-${d.items.map(x=>`<div class="demo-item">${x}</div>`).join("")}
+<div class="demo-hero" style="background:linear-gradient(135deg,${p.color},#111827)">
+<span>${p.type.toUpperCase()}</span>
+<h2>${p.headline}</h2>
+<p>${p.desc}</p>
+<a href="#demoServices" class="btn outline">Discover More</a>
 </div>
-<p>هذا الموقع نموذج توضيحي لأغراض عرض التصميم.</p>
+<div class="demo-body" id="demoServices">
+<h2>Discover our services</h2>
+<div class="demo-items">
+${p.items.map(x=>`<div class="demo-item"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}
+</div>
+<p style="color:#64748b;font-size:13px;margin-top:30px">Fictional business concept created for demonstration purposes by Zaid Studio.</p>
 </div>`;
 document.getElementById("demo").showModal();
 }
+
+function toggleLanguage(){
+lang=lang==="en"?"ar":"en";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-en]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+document.getElementById("langBtn").textContent=lang==="en"?"العربية":"English";
+renderProjects();
+}
+
+function choosePlan(plan){
+document.getElementById("plan").value=plan;
+document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("requestForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=[
+"New Website Project",
+"Name: "+document.getElementById("customer").value,
+"Email: "+document.getElementById("email").value,
+"Package: "+document.getElementById("plan").value,
+"Details: "+document.getElementById("details").value
+].join("\n");
+
+const output=document.getElementById("prepared");
+output.hidden=false;
+output.value=message;
+
+try{
+await navigator.clipboard.writeText(message);
+document.getElementById("status").textContent="Request copied. Send it directly to the developer. It has not been submitted automatically.";
+}catch{
+output.select();
+document.getElementById("status").textContent="Copy the prepared request manually.";
+}
+});
+
+renderProjects();
 </script>
 
 </body>
